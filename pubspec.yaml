@@ -40,6 +40,7 @@ dependencies:
   intl: ^0.20.3
   bloc: ^9.2.1
   flutter_bloc: ^9.1.1
+  equatable: ^2.1.0
 
 dev_dependencies:
   flutter_test:

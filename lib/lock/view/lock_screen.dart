@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key, required this.onUnlocked});
 
-  //todo: move this to a bloc
   final VoidCallback onUnlocked;
-
 
   @override
   State<LockScreen> createState() => _LockScreenState();
@@ -26,7 +24,6 @@ class _LockScreenState extends State<LockScreen>
 
   late Animation<double> opacityAnimation;
 
-
   @override
   void initState() {
     super.initState();
@@ -38,37 +35,38 @@ class _LockScreenState extends State<LockScreen>
 
     controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const NavBar()),
-        );
+        widget.onUnlocked();
       }
     });
 
-    opacityAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
-      CurvedAnimation(parent: controller, curve: Curves.easeInOut),
-    );
+    opacityAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
 
-    lockIcon = Tween<double>(begin: 0, end: -fLockAnimOffset).animate(
-      CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
-    );
+    lockIcon = Tween<double>(
+      begin: 0,
+      end: -fLockAnimOffset,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutCubic));
 
-    clock = Tween<double>(begin: 0, end: -fLockAnimOffset).animate(
-      CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
-    );
+    clock = Tween<double>(
+      begin: 0,
+      end: -fLockAnimOffset,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutCubic));
 
-    leftButton = Tween<double>(begin: 0, end: -fLockAnimOffset).animate(
-      CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
-    );
+    leftButton = Tween<double>(
+      begin: 0,
+      end: -fLockAnimOffset,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutCubic));
 
-    rightButton = Tween<double>(begin: 0, end: fLockAnimOffset).animate(
-      CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
-    );
+    rightButton = Tween<double>(
+      begin: 0,
+      end: fLockAnimOffset,
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutCubic));
   }
 
   void unlock() {
     controller.forward();
-    widget.onUnlocked();
   }
 
   @override
@@ -79,8 +77,7 @@ class _LockScreenState extends State<LockScreen>
 
   @override
   Widget build(BuildContext context) {
-    return
-     GestureDetector(
+    return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onVerticalDragEnd: (_) {
         unlock();

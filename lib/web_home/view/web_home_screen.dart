@@ -5,7 +5,6 @@ import 'package:video_player/video_player.dart';
 
 import '../../core/configs/configs.dart';
 import '../../core/widgets/responsive_widget.dart';
-import '../../lock/view/lock_screen.dart';
 import '../../app/view/phone_app.dart';
 
 class WebHomeScreen extends StatefulWidget {

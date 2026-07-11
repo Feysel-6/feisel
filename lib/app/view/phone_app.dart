@@ -1,4 +1,6 @@
+import 'package:feisel/app/bloc/app_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../lock/view/lock_screen.dart';
 import 'package:feisel/core/configs/configs.dart';
@@ -12,36 +14,39 @@ class PhoneApp extends StatefulWidget {
 }
 
 class _PhoneAppState extends State<PhoneApp> {
-  bool unlocked = false;
 
   @override
   Widget build(BuildContext context) {
-    return MediaQuery.removePadding(
-      context: context,
-      removeBottom: true,
-      removeLeft: true,
-      removeRight: true,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorSchemeSeed: fPrimarySeedColor,
-          useMaterial3: true,
+    return BlocProvider(
+      create: (context) => AppBloc(),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeBottom: true,
+        removeLeft: true,
+        removeRight: true,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            colorSchemeSeed: fPrimarySeedColor,
+            useMaterial3: true,
+          ),
+          home: _buildHomeWidget(),
         ),
-        home: _buildHomeWidget(),
       ),
     );
   }
 
   Widget _buildHomeWidget() {
-    if (!unlocked) {
-      return LockScreen(
-        onUnlocked: () {
+    return BlocBuilder<AppBloc, AppState>(builder: (context, state){
+      if (state.status == AppStatus.locked) {
+        return LockScreen(onUnlocked: (){
           setState(() {
-            unlocked = true;
+            context.read<AppBloc>().add(AppUnlockRequested());
           });
-        },
-      );
-    }
-    return const NavBar();
+        });
+      } else {
+        return const NavBar();
+      }
+    });
   }
 }
