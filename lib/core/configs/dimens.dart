@@ -8,6 +8,10 @@ const double fontM = 20.0;
 const double fontL = 25.0;
 const double fontXXL = 84.0;
 
+// Sizes
+const double appHeight = 64.0;
+const double medium = 16;
+
 // Durations
 const int fSplashDuration = 300;
 const int fTooltipWaitDuration = 500;

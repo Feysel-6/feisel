@@ -2,9 +2,9 @@ import 'package:feisel/app/bloc/app_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../home/view/home_screen.dart';
 import '../../lock/view/lock_screen.dart';
 import 'package:feisel/core/configs/configs.dart';
-import 'nav_bar.dart';
 
 class PhoneApp extends StatefulWidget {
   const PhoneApp({super.key});
@@ -45,7 +45,7 @@ class _PhoneAppState extends State<PhoneApp> {
           });
         });
       } else {
-        return const NavBar();
+        return HomeScreen();
       }
     });
   }

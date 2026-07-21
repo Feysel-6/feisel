@@ -90,7 +90,6 @@ class _WebHomeScreenState extends State<WebHomeScreen> {
     child: DeviceFrame(
       device: Devices.android.samsungGalaxyS20,
       screen: const PhoneApp(),
-
   ),
   );
 }
